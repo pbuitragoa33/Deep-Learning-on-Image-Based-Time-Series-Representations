@@ -3,9 +3,10 @@
 
 # Usage:
 
-#   python 00_execute_upload.py bronze
-#   python 00_execute_upload.py silver
-#   python 00_execute_upload.py gold
+#   python execute_upload.py bronze
+#   python execute_upload.py silver
+#   python execute_upload.py gold
+#   python execute_upload.py platinum
 
 
 # Libraries
@@ -15,6 +16,7 @@ import json
 import sys
 from dotenv import load_dotenv
 from pathlib import Path
+
 
 # Add src directory to Python path
 
@@ -37,7 +39,8 @@ if __name__ == "__main__":
     roots = {
         "bronze": (os.getenv("BRONZE_ROOT"), os.getenv("BRONZE_VOLUME")),
         "silver": (os.getenv("SILVER_ROOT"), os.getenv("SILVER_VOLUME")),
-        "gold": (os.getenv("GOLD_ROOT"), os.getenv("GOLD_VOLUME"))
+        "gold": (os.getenv("GOLD_ROOT"), os.getenv("GOLD_VOLUME")),
+        "platinum": (os.getenv("PLATINUM_ROOT"), os.getenv("PLATINUM_VOLUME"))
     }
 
     if layer not in roots:
@@ -54,11 +57,16 @@ if __name__ == "__main__":
         params = json.load(configs_download
     )
 
-    # Folders to upload: gold is a single master dataset, bronze and silver have one folder per asset
+    # Folders to upload: bronze and silver have one folder per asset, gold is a single master
+    # dataset and platinum has the samples table
 
     if layer == "gold":
 
         folders = ["master"]
+
+    elif layer == "platinum":
+
+        folders = ["samples"]
 
     else:
 
