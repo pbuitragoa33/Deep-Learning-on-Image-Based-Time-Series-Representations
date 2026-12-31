@@ -1,0 +1,8 @@
+{
+    "target": "XLE",
+    "window": 120,
+    "horizon": 30,
+    "step": 30,
+    "train_end": "2024-06-30",
+    "validation_end": "2025-06-30"
+}
